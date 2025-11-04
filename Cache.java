@@ -8,4 +8,11 @@ public class Cache<T> {
         this.max = max;
         this.items = new ArrayList<>();
     }
+
+    public void add(T item) {
+        items.add(item);
+        if (items.size() > max) {
+            items.remove(0);
+        }
+    }
 }
